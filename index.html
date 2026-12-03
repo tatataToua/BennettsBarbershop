@@ -25,7 +25,11 @@ h1,h2,h3,p,dl,dd,figure,blockquote{margin:0}
 h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:clamp(2.1rem,4.6vw,4rem)}
 img{display:block;width:100%;height:100%;object-fit:cover}
-.bw{filter:grayscale(1) contrast(1.08)}
+.bw{filter:grayscale(.85) sepia(.15) contrast(1.08)}
+.eyebrow{display:block;margin-bottom:14px;font-size:.8125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wood)}
+.dark .eyebrow{color:#e0a09a}
+/* Facts still to confirm with the owner: shown on purpose, dashed underline. */
+.tbd{text-decoration:underline dashed 1px;text-underline-offset:.25em}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--wood);outline-offset:3px}
 .dark :focus-visible{outline-color:#fff}
@@ -46,9 +50,16 @@ a{color:inherit;text-underline-offset:.2em}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.66) 38%,rgba(0,0,0,.06) 72%),linear-gradient(rgba(0,0,0,.72),transparent 24%)}
 .top{display:flex;align-items:center;gap:8px 34px;width:100%;padding-block:20px}
-.top nav{display:flex;gap:30px;margin-left:auto}
+.mark{display:inline-flex;align-items:center;min-height:44px;font-size:1.5rem;font-weight:800;font-stretch:118%;letter-spacing:-.03em;text-decoration:none}
+.top nav{display:flex;align-items:center;gap:30px;margin-left:auto}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.top nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px}
+.top nav .btn{min-height:44px;padding-inline:22px}
+.pitch .status{max-width:none;font-size:1rem}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:22px;font-weight:600}
+.status .stars{font-size:1.15rem}
+.status .open::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#4cc46a;vertical-align:.08em}
+.status .open.shut::before{background:#c9c3bd}
 .pitch{width:100%;margin-block:auto;padding-block:48px 72px}
 .hero h1{font-size:clamp(3rem,8.4vw,7.75rem);line-height:.9;letter-spacing:-.04em}
 .hero h1 span{display:block}
@@ -60,12 +71,29 @@ a{color:inherit;text-underline-offset:.2em}
 /* The shop */
 .about{display:grid;grid-template-columns:6fr 5fr;gap:clamp(36px,6vw,96px);align-items:center;padding-block:clamp(64px,9vw,128px)}
 .about img{aspect-ratio:5/4;object-position:72% 40%}
+.about p{margin-top:22px;max-width:30em;color:var(--soft);font-size:1.1875rem}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px 0 0;padding:20px 0 0;border-top:3px solid var(--ink)}
+.facts strong{display:block;font-size:clamp(1.5rem,2.4vw,2rem);font-stretch:118%;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.facts span{display:block;margin-top:6px;font-size:.9375rem;line-height:1.35;color:var(--soft)}
+
+/* Services */
+.services{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,96px);align-items:start;padding-block:0 clamp(64px,9vw,128px)}
+.services img{aspect-ratio:1/1;object-position:62% 50%}
+.menu{margin-top:clamp(28px,3vw,40px);border-top:3px solid var(--ink)}
+.menu div{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.menu dt{font-size:1.25rem;font-weight:700;font-stretch:112%;letter-spacing:-.01em}
+.menu dt small{display:block;font-size:.9375rem;font-weight:400;font-stretch:100%;letter-spacing:0;color:var(--soft)}
+.menu div::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--line);transform:translateY(-.3em)}
+.menu dd{order:2;font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pay{margin-top:20px;color:var(--soft)}
 
 /* Barbers */
 .book{background:var(--wall)}
 .book .wrap{padding-block:clamp(64px,8vw,112px)}
 .intro{margin-top:16px;max-width:38em;color:var(--soft)}
-.chairs{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,96px);border-top:3px solid var(--ink)}
+.chairs .owner b{background:none;color:var(--wood);box-shadow:inset 0 0 0 2px currentColor}
+.chairs .owner a:hover b{background:var(--wood);color:#fff}
+.chairs{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:1fr;max-width:52rem;border-top:3px solid var(--ink)}
 .chairs li{border-bottom:1px solid var(--line)}
 .chairs a{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%;min-height:84px;padding:12px 0;text-decoration:none;touch-action:manipulation}
 .chairs a>span:first-child{min-width:0;overflow-wrap:anywhere}
@@ -92,17 +120,19 @@ a{color:inherit;text-underline-offset:.2em}
 .reviews .wrap{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,5vw,72px);align-items:start}
 .rating{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--soft)}
 .stars{font-size:1.4rem;letter-spacing:2px;background:linear-gradient(90deg,#f2a900 calc(var(--r)/5*100%),var(--line) 0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.scores{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}
-.scores a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.rating small{flex-basis:100%;font-size:.875rem}
+.scores{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-top:14px;font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.scores a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.scores span{color:var(--line)}
 .slider{min-width:0}
 .track{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/2);gap:28px;
   overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .card{scroll-snap-align:start;display:flex;flex-direction:column}
-.card blockquote{flex:1;min-height:200px;padding:clamp(24px,3vw,40px);border:1px solid var(--line);color:var(--soft);font-size:1.0625rem;line-height:1.75}
-.who{display:flex;align-items:center;gap:16px;margin-top:22px;padding-left:clamp(24px,3vw,40px)}
-.av{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--wood);color:#fff;font-weight:800;letter-spacing:.02em}
-.who strong{display:block;font-size:1.25rem;font-weight:600}
+.card blockquote{flex:1;padding:clamp(24px,3vw,40px);background:var(--wall);color:var(--ink);font-size:1.25rem;line-height:1.55}
+.card blockquote::before{content:"\201C";display:block;height:.45em;margin-bottom:12px;font-size:4rem;font-weight:800;line-height:1;color:var(--wood)}
+.who{margin-top:18px;padding-left:clamp(24px,3vw,40px)}
+.who strong{display:block;font-size:1.125rem;font-weight:700}
 .who small{display:block;font-size:.9375rem;color:var(--soft)}
 .ctrl{display:flex;gap:10px;margin-top:28px}
 .ctrl button{width:52px;height:52px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:1.25rem;cursor:pointer;transition:background-color .18s,color .18s}
@@ -124,11 +154,14 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 .foot .links a{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;justify-content:center}
 .foot .links svg{flex:none;width:28px;height:28px;fill:currentColor}
 .foot p{margin-top:10px;font-size:1rem;max-width:60em}
+.foot .nap{color:#fff;font-weight:600}
+.foot .nap a{white-space:nowrap}
 .bar{display:none}
 
 @media (max-width:860px){
-  .about,.chairs,.visit,.reviews .wrap{grid-template-columns:minmax(0,1fr)}
-  .about img{aspect-ratio:4/3}
+  .about,.services,.chairs,.visit,.reviews .wrap{grid-template-columns:minmax(0,1fr)}
+  .about img,.services img{aspect-ratio:4/3}
+  .services img{order:1}
   .people figure img{aspect-ratio:4/3;object-position:46% 60%}
   .visit>div{padding-inline:var(--gut)}
   .map{height:340px;min-height:0}
@@ -136,15 +169,22 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 @media (max-width:640px){
   .top{display:none}
   .hero>img{object-position:86% 0}
-  .hero{min-height:calc(100svh - 64px - env(safe-area-inset-bottom))}
+  /* Full screen minus the awning, so the awning shows at the bottom of the first screen. */
+  .hero{min-height:calc(100svh - 34px)}
+  .facts{gap:14px}
+  .facts strong{font-size:1.125rem;font-stretch:108%;white-space:nowrap}
+  .facts span{font-size:.875rem}
   .hero::after{background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.05) 24%,rgba(0,0,0,.1) 38%,rgba(0,0,0,.9) 78%)}
   .pitch{margin-block:auto 0;padding-block:264px 32px}
   .pitch p{margin-top:16px}
   .acts{margin-top:22px}
   .acts .btn{flex:1 1 100%}
   .track{grid-auto-columns:88%;gap:16px}
-  .bar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1.4fr;
-    background:#000;color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+  /* Hidden while the hero buttons are on screen; script adds .show. */
+  .bar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.2fr 1.2fr;
+    background:#000;color:#fff;padding-bottom:env(safe-area-inset-bottom);
+    transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility 0s .2s}
+  .bar.show{transform:none;visibility:visible;transition:transform .2s}
   .bar a{display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:700;text-decoration:none}
   .bar a:last-child{background:var(--wood)}
   .bar :focus-visible{outline-color:#fff;outline-offset:-6px}
@@ -154,7 +194,8 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarberShop","name":"Bennett's Barbershop","telephone":"+1-704-910-1804","email":"bennettsbarbershop2011@gmail.com","priceRange":"$$",
+{"@context":"https://schema.org","@type":"BarberShop","name":"Bennett's Barbershop","telephone":"+1-704-910-1804","email":"bennettsbarbershop2011@gmail.com",
+"hasMap":"https://www.google.com/maps/search/?api=1&query=Bennett%27s+Barbershop+1530+Overland+Park+Ln+Charlotte+NC",
 "address":{"@type":"PostalAddress","streetAddress":"1530 Overland Park Ln, Ste 103","addressLocality":"Charlotte","addressRegion":"NC","postalCode":"28262","addressCountry":"US"},
 "openingHoursSpecification":[
 {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"17:00"},
@@ -170,15 +211,18 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
   <!-- HERO PHOTO: to swap in a storefront photo, replace these files or change src and srcset (and the preload line in the head). -->
   <img class="bw" src="img/shop-2048.webp" srcset="img/shop-1024.webp 1024w, img/shop-2048.webp 2048w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="2048" height="1365" fetchpriority="high" alt="Barbers cutting hair at their stations inside Bennett's Barbershop">
   <div class="wrap top">
+    <a class="mark" href="#">Bennett's</a>
     <nav aria-label="Main">
       <a href="#shop">The shop</a>
-      <a href="#book">Barbers</a>
-      <a href="#visit">Visit</a>
+      <a href="#services">Prices</a>
+      <a href="#visit">Hours</a>
+      <a class="btn" href="#book">Book</a>
     </nav>
   </div>
   <div class="wrap pitch">
     <h1><span>Bennett's</span> <span>Barbershop</span></h1>
-    <p>There's a chair here for you. Walk in, or book your barber in University City, Charlotte.</p>
+    <p>Fades, beards and straight-razor shaves in University City, Charlotte. Walk in, or book your barber online.</p>
+    <p class="status"><span><span class="stars" style="--r:4.5" aria-hidden="true">★★★★★</span> 4.5 from 89 Google reviews</span><span class="open" id="open" hidden></span></p>
     <div class="acts">
       <a class="btn" href="#book">Book your barber</a>
       <a class="btn clear" href="tel:+17049101804">Call (704) 910-1804</a>
@@ -191,22 +235,55 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 <section class="wrap about" id="shop">
   <img class="bw" loading="lazy" src="img/cut2-2048.webp" srcset="img/cut2-1024.webp 1024w, img/cut2-2048.webp 2048w" sizes="(max-width: 860px) 100vw, 50vw" width="2048" height="1365" alt="A Bennett's barber shaving a client with a straight razor, shop crest stitched on the apron">
   <div>
-    <h2>Steady hands and good company</h2>
+    <span class="eyebrow">The shop</span>
+    <h2>Michael Bennett's shop in University City</h2>
+    <!-- OWNER INFO: confirm Michael's full name, the opening year (the shop email suggests 2011) and how he'd describe the shop. -->
+    <p>Michael Bennett still works the chair at the shop that carries his name. Regulars come for clean fades, good conversation and a straight-razor shave.</p>
+    <ul class="facts">
+      <li><strong><span class="tbd" title="To confirm with the shop">2011</span></strong><span>Year the shop opened</span></li>
+      <li><strong>Walk-ins</strong><span>Welcome every day</span></li>
+      <li><strong>Razor shaves</strong><span>Straight razor, the old way</span></li>
+    </ul>
   </div>
+</section>
+
+<section class="wrap services" id="services" aria-labelledby="svc-h">
+  <div>
+    <span class="eyebrow">Cuts &amp; prices</span>
+    <h2 id="svc-h">What a visit costs</h2>
+    <!-- OWNER INFO: real services and prices. Keep the <div><dt><dd></div> pattern for each row. -->
+    <dl class="menu">
+      <div><dt>Haircut</dt><dd class="tbd">$—</dd></div>
+      <div><dt>Fade<small>Skin, low, mid or high</small></dt><dd class="tbd">$—</dd></div>
+      <div><dt>Lineup</dt><dd class="tbd">$—</dd></div>
+      <div><dt>Beard trim &amp; shape</dt><dd class="tbd">$—</dd></div>
+      <div><dt>Straight-razor shave</dt><dd class="tbd">$—</dd></div>
+      <div><dt>Kids' cut<small>12 and under</small></dt><dd class="tbd">$—</dd></div>
+    </dl>
+    <!-- OWNER INFO: payment methods. -->
+    <p class="pay">Prices and payment methods to be confirmed with the shop.</p>
+  </div>
+  <img class="bw" loading="lazy" src="img/cut1-2048.webp" srcset="img/cut1-1024.webp 1024w, img/cut1-2048.webp 2048w" sizes="(max-width: 860px) 100vw, 45vw" width="2048" height="1365" alt="A Bennett's barber in gloves shaping a client's beard with a straight razor">
 </section>
 
 <section class="book" id="book" aria-labelledby="book-h">
   <div class="wrap">
+    <span class="eyebrow">Barbers</span>
     <h2 id="book-h">Book your barber</h2>
-    <p class="intro">Each barber keeps their own calendar. Pick one to see open times on Booksy.</p>
-    <!-- ADD A BARBER: copy one <li> row and change the name, reviews and link. Past 8 rows, the list folds behind a "Show all" button by itself. -->
+    <p class="intro">Michael takes walk-ins and calls. Reese and Makel keep their own calendars on Booksy, so pick one to see open times.</p>
+    <!-- OWNER INFO: confirm who works here now, and each barber's booking link (or "walk-in only").
+         ADD A BARBER: copy one <li> row and change the name, details and link. Past 8 rows, the list folds behind a "Show all" button by itself. -->
     <ul class="chairs" id="chairs">
+      <li class="owner"><a href="tel:+17049101804">
+        <span><strong>Michael Bennett</strong><small>Owner. Walk in, or call to check the wait.</small></span>
+        <b aria-hidden="true">Call</b><span class="sr">Call the shop to see Michael</span>
+      </a></li>
       <li><a target="_blank" rel="noopener" href="https://booksy.com/en-us/21282_grooming-by-reese-infamous-styles_barber-shop_26844_charlotte">
         <span><strong>Reese Dockery</strong><small>5.0 stars, 218 Booksy reviews</small></span>
         <b aria-hidden="true">Book</b><span class="sr">Book Reese on Booksy, opens in a new tab</span>
       </a></li>
       <li><a target="_blank" rel="noopener" href="https://booksy.com/en-us/803089_yaboikels_barber-shop_26844_charlotte">
-        <span><strong>Makel “Yaboikels”</strong><small>5.0 stars, 56 Booksy reviews</small></span>
+        <span><strong>Makel</strong><small>5.0 stars, 56 Booksy reviews</small></span>
         <b aria-hidden="true">Book</b><span class="sr">Book Makel on Booksy, opens in a new tab</span>
       </a></li>
     </ul>
@@ -217,8 +294,10 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 
 <section class="people dark">
   <div class="wrap">
-    <h2>We look after our neighbors</h2>
-    <p>The Bennett's team wearing pink for breast and cervical cancer awareness, October 2016</p>
+    <!-- OWNER INFO: this photo is from 2016. Ask for a current team photo or a recent community cause. -->
+    <span class="eyebrow">The team</span>
+    <h2>The Bennett's crew</h2>
+    <p>Wearing pink for breast and cervical cancer awareness month.</p>
   </div>
   <figure>
     <img loading="lazy" src="img/team-2048.webp" srcset="img/team-1024.webp 1024w, img/team-2048.webp 2048w" sizes="100vw" width="2048" height="1365" alt="Eight members of the Bennett's team smiling together in pink shirts and barber aprons">
@@ -228,56 +307,53 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 <section class="reviews" aria-labelledby="rev-h">
   <div class="wrap">
     <div class="rev-head">
-      <h2 id="rev-h">Straight from the chair</h2>
-      <p class="rating"><span class="stars" style="--r:4.5" aria-hidden="true">★★★★★</span> 4.5 / 5 from 89 Google reviews</p>
+      <span class="eyebrow">Reviews</span>
+      <h2 id="rev-h">What regulars say</h2>
+      <p class="rating"><span class="stars" style="--r:4.5" aria-hidden="true">★★★★★</span> 4.5 / 5 from 89 Google reviews <small>As of November 30, 2026</small></p>
       <div class="scores">
-        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Bennett%27s+Barbershop+1530+Overland+Park+Ln+Charlotte+NC">Google reviews</a>
-        <a target="_blank" rel="noopener" href="https://www.facebook.com/BennettsBarbershop">100% recommend on Facebook</a>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Bennett%27s+Barbershop+1530+Overland+Park+Ln+Charlotte+NC">Google</a><span aria-hidden="true">·</span>
+        <a target="_blank" rel="noopener" href="https://www.facebook.com/BennettsBarbershop">Facebook</a><span aria-hidden="true">·</span>
         <a target="_blank" rel="noopener" href="https://www.yelp.com/biz/bennetts-barbershop-charlotte">Yelp</a>
       </div>
     </div>
     <div class="slider" aria-roledescription="carousel" aria-label="Customer reviews">
       <!-- REVIEWS: copy one <li> to add a review. Keep the customer's exact words. -->
       <ul class="track" id="track" tabindex="0">
-        <li class="card" aria-roledescription="slide" aria-label="1 of 10">
-          <blockquote>I moved to Charlotte back in 2018, prolly went thru 3-4 barbers before running into Reese, hands down you cold brother, best groomer in the city</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">J</span><span><strong>Jovan</strong><small>Review on Booksy</small></span></p>
-        </li>
-        <li class="card" aria-roledescription="slide" aria-label="2 of 10">
-          <blockquote>The only place in charlotte that knows how to shave. Excellent atmosphere much good conversation. The best looking floors i have ever seen anywhere 6 stars</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">DH</span><span><strong>Daniel H.</strong><small>Review on Google</small></span></p>
-        </li>
-        <li class="card" aria-roledescription="slide" aria-label="3 of 10">
-          <blockquote>My barber is Mike. Everything you want or need in a professional barber, whose service includes a smile and refreshing conversation.</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">RT</span><span><strong>Raye T.</strong><small>Review on Google</small></span></p>
-        </li>
-        <li class="card" aria-roledescription="slide" aria-label="4 of 10">
+        <li class="card" aria-roledescription="slide" aria-label="1 of 9">
           <blockquote>I always have a perfect experience with Michael (the owner) he never fails to greet all consumers with a warm welcome. Everyone there is very respectful and the laughter puts a smile on my face every time.</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">RM</span><span><strong>Renee M.</strong><small>Review on Google</small></span></p>
+          <p class="who"><span><strong>Renee M.</strong><small>Review on Google</small></span></p>
         </li>
-        <li class="card" aria-roledescription="slide" aria-label="5 of 10">
-          <blockquote>Love this place. All the barbers are friendly and professional. You feel the positive energy when you walk in. They are quick to help you and take great care of you and your needs. And their prices are very reasonable.</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">TD</span><span><strong>Todd D.</strong><small>Review on Google</small></span></p>
-        </li>
-        <li class="card" aria-roledescription="slide" aria-label="6 of 10">
+        <li class="card" aria-roledescription="slide" aria-label="2 of 9">
           <blockquote>The owner my barber Mr.Bennett is the absolute best..Love,Love his shop and his energy.</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">P</span><span><strong>Pam</strong><small>Review on Google</small></span></p>
+          <p class="who"><span><strong>Pam</strong><small>Review on Google</small></span></p>
         </li>
-        <li class="card" aria-roledescription="slide" aria-label="7 of 10">
-          <blockquote>Friendly and great cuts. How a barber shop should be!</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">TM</span><span><strong>Tony M.</strong><small>Review on Google</small></span></p>
+        <li class="card" aria-roledescription="slide" aria-label="3 of 9">
+          <blockquote>The only place in charlotte that knows how to shave. Excellent atmosphere much good conversation. The best looking floors i have ever seen anywhere 6 stars</blockquote>
+          <p class="who"><span><strong>Daniel H.</strong><small>Review on Google</small></span></p>
         </li>
-        <li class="card" aria-roledescription="slide" aria-label="8 of 10">
-          <blockquote>Ive been a regular since established. Bennett's is a well kept establishment with excellent service. I will continue to frequent this business.</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">MM</span><span><strong>Michael M.</strong><small>Review on Google</small></span></p>
+        <li class="card" aria-roledescription="slide" aria-label="4 of 9">
+          <blockquote>My barber is Mike. Everything you want or need in a professional barber, whose service includes a smile and refreshing conversation.</blockquote>
+          <p class="who"><span><strong>Raye T.</strong><small>Review on Google</small></span></p>
         </li>
-        <li class="card" aria-roledescription="slide" aria-label="9 of 10">
+        <li class="card" aria-roledescription="slide" aria-label="5 of 9">
           <blockquote>Great haircuts! Michael is an artist!</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">J</span><span><strong>Joshua</strong><small>Review on Google</small></span></p>
+          <p class="who"><span><strong>Joshua</strong><small>Review on Google</small></span></p>
         </li>
-        <li class="card" aria-roledescription="slide" aria-label="10 of 10">
-          <blockquote>Always a great experience</blockquote>
-          <p class="who"><span class="av" aria-hidden="true">J</span><span><strong>Jon</strong><small>Review on Booksy</small></span></p>
+        <li class="card" aria-roledescription="slide" aria-label="6 of 9">
+          <blockquote>Love this place. All the barbers are friendly and professional. You feel the positive energy when you walk in. They are quick to help you and take great care of you and your needs. And their prices are very reasonable.</blockquote>
+          <p class="who"><span><strong>Todd D.</strong><small>Review on Google</small></span></p>
+        </li>
+        <li class="card" aria-roledescription="slide" aria-label="7 of 9">
+          <blockquote>Ive been a regular since established. Bennett's is a well kept establishment with excellent service. I will continue to frequent this business.</blockquote>
+          <p class="who"><span><strong>Michael M.</strong><small>Review on Google</small></span></p>
+        </li>
+        <li class="card" aria-roledescription="slide" aria-label="8 of 9">
+          <blockquote>Friendly and great cuts. How a barber shop should be!</blockquote>
+          <p class="who"><span><strong>Tony M.</strong><small>Review on Google</small></span></p>
+        </li>
+        <li class="card" aria-roledescription="slide" aria-label="9 of 9">
+          <blockquote>I moved to Charlotte back in 2018, prolly went thru 3-4 barbers before running into Reese, hands down you cold brother, best groomer in the city</blockquote>
+          <p class="who"><span><strong>Jovan</strong><small>Review on Booksy</small></span></p>
         </li>
       </ul>
       <div class="ctrl">
@@ -290,7 +366,9 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div>
-    <h2 id="visit-h">Come on in</h2>
+    <span class="eyebrow">Visit</span>
+    <h2 id="visit-h">Hours &amp; directions</h2>
+    <!-- OWNER INFO: add a parking / landmark line, e.g. which plaza Ste 103 is in. -->
     <address>1530 Overland Park Ln, Ste 103<br>Charlotte, NC 28262<br><a href="tel:+17049101804">(704) 910-1804</a></address>
     <!-- HOURS: also update openingHoursSpecification above. -->
     <table><caption class="sr">Opening hours</caption><tbody id="hours">
@@ -310,27 +388,44 @@ tr.today th,tr.today td{font-weight:800;color:var(--wood)}
 
 <footer class="foot dark"><div class="wrap">
   <div class="links">
-    <a aria-label="Facebook" href="https://www.facebook.com/BennettsBarbershop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.6" fill="#fff"/><path fill="#0866ff" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-    <a aria-label="Yelp" href="https://www.yelp.com/biz/bennetts-barbershop-charlotte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff1a1a" d="m7.6885 15.1415-3.6715.8483c-.3769.0871-.755.183-1.1452.155-.2611-.0188-.5122-.0414-.7606-.213a1.179 1.179 0 0 1-.331-.3594c-.3486-.5519-.3656-1.3661-.3697-2.0004a6.2874 6.2874 0 0 1 .3314-2.0642 1.857 1.857 0 0 1 .1073-.2474 2.3426 2.3426 0 0 1 .1255-.2165 2.4572 2.4572 0 0 1 .1563-.1975 1.1736 1.1736 0 0 1 .399-.2831 1.082 1.082 0 0 1 .4592-.0837c.2355.0016.5139.052.91.1734.0555.0191.1237.0382.1856.0572.3277.1013.7048.2404 1.1499.3987.6863.2404 1.3663.487 2.0463.7397l1.2117.4423c.2217.0807.4363.18.6412.297.174.0984.3273.2298.4512.387a1.217 1.217 0 0 1 .192.4309 1.2205 1.2205 0 0 1-.872 1.4522c-.0468.0151-.0852.0239-.1085.0293l-1.105.2553-.0031-.001zM18.8208 7.565a1.8506 1.8506 0 0 0-.2042-.1754 2.4082 2.4082 0 0 0-.2077-.1394 2.3607 2.3607 0 0 0-.2269-.109 1.1705 1.1705 0 0 0-.482-.0796 1.0862 1.0862 0 0 0-.4498.1263c-.2107.1048-.4388.2732-.742.5551-.042.0417-.0947.0886-.142.133-.2502.2351-.5286.5252-.8599.863a114.6363 114.6363 0 0 0-1.5166 1.5629l-.8962.9293a4.1897 4.1897 0 0 0-.4466.5483 1.541 1.541 0 0 0-.2364.5459 1.2199 1.2199 0 0 0 .0107.4518l.0046.02a1.218 1.218 0 0 0 1.4184.923 1.162 1.162 0 0 0 .1105-.0213l4.7781-1.104c.3766-.087.7587-.1667 1.097-.3631.2269-.1316.4428-.262.5909-.5252a1.1793 1.1793 0 0 0 .1405-.4683c.0733-.6512-.2668-1.3908-.5403-1.963a6.2792 6.2792 0 0 0-1.2001-1.7103zM8.9703.0754a8.6724 8.6724 0 0 0-.83.1564c-.2754.066-.548.1383-.8146.2236-.868.2844-2.0884.8063-2.295 1.8065-.1165.5655.1595 1.1439.3737 1.66.2595.6254.614 1.1889.9373 1.7777.8543 1.5545 1.7245 3.0993 2.5922 4.6457.259.4617.5416 1.0464 1.043 1.2856a1.058 1.058 0 0 0 .1013.0383c.2248.0851.4699.1016.7041.0471a4.3015 4.3015 0 0 0 .0418-.0097 1.2136 1.2136 0 0 0 .5658-.3397 1.1033 1.1033 0 0 0 .079-.0822c.3463-.435.3454-1.0833.3764-1.6134.1042-1.771.2139-3.5423.3009-5.3142.0332-.6712.1055-1.3333.0655-2.0096-.0328-.5579-.0368-1.1984-.3891-1.6563-.6218-.8073-1.9476-.741-2.8523-.6158zm2.084 15.9505a1.1053 1.1053 0 0 0-1.2306-.4145 1.1398 1.1398 0 0 0-.1526.0633 1.4806 1.4806 0 0 0-.2171.1354c-.1992.1475-.3668.3392-.5196.5315-.0386.049-.074.1143-.12.1562l-.7686 1.0573a113.9168 113.9168 0 0 0-1.2913 1.789c-.278.3895-.5184.7184-.7083 1.0094-.036.0547-.0734.116-.1075.1647-.2277.3522-.3566.6092-.4228.8381a1.0945 1.0945 0 0 0-.046.4721c.0211.1655.0768.3246.1635.467.046.0715.0957.1406.1487.207a2.334 2.334 0 0 0 .1754.1825 1.843 1.843 0 0 0 .2108.1732c.5304.369 1.1112.6342 1.722.8391a6.0958 6.0958 0 0 0 1.5716.3004c.091.0046.1821.0025.2728-.006a2.3878 2.3878 0 0 0 .2506-.0351 2.3862 2.3862 0 0 0 .2447-.071 1.1927 1.1927 0 0 0 .4175-.2658c.1127-.113.1994-.249.2541-.3989.0889-.2214.1473-.5026.1857-.92.0034-.0593.0118-.1305.0177-.1958.0304-.3463.0443-.7531.0666-1.2315.0375-.7357.067-1.4681.0903-2.2026 0 0 .0495-1.3053.0494-1.306.0113-.3008.002-.6342-.0814-.9336a1.396 1.396 0 0 0-.1756-.4054zm8.6754 2.0439c-.1605-.176-.3878-.3514-.7462-.5682-.0518-.0288-.1124-.0674-.1684-.1009-.2985-.1795-.658-.3684-1.078-.5965a120.7615 120.7615 0 0 0-1.9427-1.042l-1.1515-.6107c-.0597-.0175-.1203-.0607-.1766-.0878-.2212-.1058-.4558-.2045-.6992-.2498a1.4915 1.4915 0 0 0-.2545-.0265 1.1527 1.1527 0 0 0-.1648.01 1.1077 1.1077 0 0 0-.9227.9133 1.4186 1.4186 0 0 0 .0159.439c.0563.3065.1932.6096.3346.875l.615 1.1526c.3422.65.6884 1.2963 1.0435 1.9406.229.4202.4196.7799.5982 1.078.0338.056.0721.1163.1011.1682.2173.3584.392.584.569.7458.1146.1107.252.195.4026.247.1583.0525.326.071.4919.0546a2.368 2.368 0 0 0 .251-.0435c.0817-.022.1622-.048.241-.0784a1.863 1.863 0 0 0 .2475-.1143 6.1018 6.1018 0 0 0 1.2818-.9597c.4596-.4522.8659-.9454 1.182-1.51.044-.08.0819-.163.1138-.2483a2.49 2.49 0 0 0 .0773-.2411c.0186-.083.033-.1669.0429-.2513a1.188 1.188 0 0 0-.0565-.491 1.0933 1.0933 0 0 0-.248-.4041zm2.86 3.742a.8523.8523 0 0 1-.111.4236c-.074.132-.178.2377-.3115.3172a.8428.8428 0 0 1-.4385.119.847.847 0 0 1-.4373-.1179.8526.8526 0 0 1-.3125-.3171.8548.8548 0 0 1-.111-.4248c0-.1526.038-.2958.1143-.4294a.8405.8405 0 0 1 .315-.3159.849.849 0 0 1 .4315-.1156.8514.8514 0 0 1 .4294.1144.84.84 0 0 1 .316.3148.8494.8494 0 0 1 .1156.4317zm-.1202 0c0-.1328-.0332-.256-.0996-.3698s-.1564-.2038-.2702-.2702a.7125.7125 0 0 0-.371-.1007.7204.7204 0 0 0-.3698.0996.7487.7487 0 0 0-.2713.2702.7181.7181 0 0 0-.0996.3709c0 .132.0332.2557.0996.371a.7355.7355 0 0 0 .2713.2713.7354.7354 0 0 0 .3698.0985.7205.7205 0 0 0 .3698-.0996.7423.7423 0 0 0 .2702-.2691.7186.7186 0 0 0 .1008-.3721zm-.577.0584.2724.4522h-.1922l-.237-.4052h-.1546v.4052h-.1695v-1.02h.2988c.1268 0 .2195.0247.2783.0744.0595.0496.0892.1252.0892.2267a.2785.2785 0 0 1-.0492.1625c-.032.0466-.0775.0813-.1362.1042zm-.0412-.1408a.1532.1532 0 0 0 .056-.1214c0-.0573-.0164-.0981-.0491-.1225-.0329-.0251-.0847-.0377-.1557-.0377h-.1214v.3285h.1237c.061 0 .1098-.0157.1465-.047z"/></svg></a>
-    <a aria-label="Email the shop" href="mailto:bennettsbarbershop2011@gmail.com"><svg viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+    <a aria-label="Facebook" href="https://www.facebook.com/BennettsBarbershop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+    <a aria-label="Yelp" href="https://www.yelp.com/biz/bennetts-barbershop-charlotte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.6885 15.1415-3.6715.8483c-.3769.0871-.755.183-1.1452.155-.2611-.0188-.5122-.0414-.7606-.213a1.179 1.179 0 0 1-.331-.3594c-.3486-.5519-.3656-1.3661-.3697-2.0004a6.2874 6.2874 0 0 1 .3314-2.0642 1.857 1.857 0 0 1 .1073-.2474 2.3426 2.3426 0 0 1 .1255-.2165 2.4572 2.4572 0 0 1 .1563-.1975 1.1736 1.1736 0 0 1 .399-.2831 1.082 1.082 0 0 1 .4592-.0837c.2355.0016.5139.052.91.1734.0555.0191.1237.0382.1856.0572.3277.1013.7048.2404 1.1499.3987.6863.2404 1.3663.487 2.0463.7397l1.2117.4423c.2217.0807.4363.18.6412.297.174.0984.3273.2298.4512.387a1.217 1.217 0 0 1 .192.4309 1.2205 1.2205 0 0 1-.872 1.4522c-.0468.0151-.0852.0239-.1085.0293l-1.105.2553-.0031-.001zM18.8208 7.565a1.8506 1.8506 0 0 0-.2042-.1754 2.4082 2.4082 0 0 0-.2077-.1394 2.3607 2.3607 0 0 0-.2269-.109 1.1705 1.1705 0 0 0-.482-.0796 1.0862 1.0862 0 0 0-.4498.1263c-.2107.1048-.4388.2732-.742.5551-.042.0417-.0947.0886-.142.133-.2502.2351-.5286.5252-.8599.863a114.6363 114.6363 0 0 0-1.5166 1.5629l-.8962.9293a4.1897 4.1897 0 0 0-.4466.5483 1.541 1.541 0 0 0-.2364.5459 1.2199 1.2199 0 0 0 .0107.4518l.0046.02a1.218 1.218 0 0 0 1.4184.923 1.162 1.162 0 0 0 .1105-.0213l4.7781-1.104c.3766-.087.7587-.1667 1.097-.3631.2269-.1316.4428-.262.5909-.5252a1.1793 1.1793 0 0 0 .1405-.4683c.0733-.6512-.2668-1.3908-.5403-1.963a6.2792 6.2792 0 0 0-1.2001-1.7103zM8.9703.0754a8.6724 8.6724 0 0 0-.83.1564c-.2754.066-.548.1383-.8146.2236-.868.2844-2.0884.8063-2.295 1.8065-.1165.5655.1595 1.1439.3737 1.66.2595.6254.614 1.1889.9373 1.7777.8543 1.5545 1.7245 3.0993 2.5922 4.6457.259.4617.5416 1.0464 1.043 1.2856a1.058 1.058 0 0 0 .1013.0383c.2248.0851.4699.1016.7041.0471a4.3015 4.3015 0 0 0 .0418-.0097 1.2136 1.2136 0 0 0 .5658-.3397 1.1033 1.1033 0 0 0 .079-.0822c.3463-.435.3454-1.0833.3764-1.6134.1042-1.771.2139-3.5423.3009-5.3142.0332-.6712.1055-1.3333.0655-2.0096-.0328-.5579-.0368-1.1984-.3891-1.6563-.6218-.8073-1.9476-.741-2.8523-.6158zm2.084 15.9505a1.1053 1.1053 0 0 0-1.2306-.4145 1.1398 1.1398 0 0 0-.1526.0633 1.4806 1.4806 0 0 0-.2171.1354c-.1992.1475-.3668.3392-.5196.5315-.0386.049-.074.1143-.12.1562l-.7686 1.0573a113.9168 113.9168 0 0 0-1.2913 1.789c-.278.3895-.5184.7184-.7083 1.0094-.036.0547-.0734.116-.1075.1647-.2277.3522-.3566.6092-.4228.8381a1.0945 1.0945 0 0 0-.046.4721c.0211.1655.0768.3246.1635.467.046.0715.0957.1406.1487.207a2.334 2.334 0 0 0 .1754.1825 1.843 1.843 0 0 0 .2108.1732c.5304.369 1.1112.6342 1.722.8391a6.0958 6.0958 0 0 0 1.5716.3004c.091.0046.1821.0025.2728-.006a2.3878 2.3878 0 0 0 .2506-.0351 2.3862 2.3862 0 0 0 .2447-.071 1.1927 1.1927 0 0 0 .4175-.2658c.1127-.113.1994-.249.2541-.3989.0889-.2214.1473-.5026.1857-.92.0034-.0593.0118-.1305.0177-.1958.0304-.3463.0443-.7531.0666-1.2315.0375-.7357.067-1.4681.0903-2.2026 0 0 .0495-1.3053.0494-1.306.0113-.3008.002-.6342-.0814-.9336a1.396 1.396 0 0 0-.1756-.4054zm8.6754 2.0439c-.1605-.176-.3878-.3514-.7462-.5682-.0518-.0288-.1124-.0674-.1684-.1009-.2985-.1795-.658-.3684-1.078-.5965a120.7615 120.7615 0 0 0-1.9427-1.042l-1.1515-.6107c-.0597-.0175-.1203-.0607-.1766-.0878-.2212-.1058-.4558-.2045-.6992-.2498a1.4915 1.4915 0 0 0-.2545-.0265 1.1527 1.1527 0 0 0-.1648.01 1.1077 1.1077 0 0 0-.9227.9133 1.4186 1.4186 0 0 0 .0159.439c.0563.3065.1932.6096.3346.875l.615 1.1526c.3422.65.6884 1.2963 1.0435 1.9406.229.4202.4196.7799.5982 1.078.0338.056.0721.1163.1011.1682.2173.3584.392.584.569.7458.1146.1107.252.195.4026.247.1583.0525.326.071.4919.0546a2.368 2.368 0 0 0 .251-.0435c.0817-.022.1622-.048.241-.0784a1.863 1.863 0 0 0 .2475-.1143 6.1018 6.1018 0 0 0 1.2818-.9597c.4596-.4522.8659-.9454 1.182-1.51.044-.08.0819-.163.1138-.2483a2.49 2.49 0 0 0 .0773-.2411c.0186-.083.033-.1669.0429-.2513a1.188 1.188 0 0 0-.0565-.491 1.0933 1.0933 0 0 0-.248-.4041zm2.86 3.742a.8523.8523 0 0 1-.111.4236c-.074.132-.178.2377-.3115.3172a.8428.8428 0 0 1-.4385.119.847.847 0 0 1-.4373-.1179.8526.8526 0 0 1-.3125-.3171.8548.8548 0 0 1-.111-.4248c0-.1526.038-.2958.1143-.4294a.8405.8405 0 0 1 .315-.3159.849.849 0 0 1 .4315-.1156.8514.8514 0 0 1 .4294.1144.84.84 0 0 1 .316.3148.8494.8494 0 0 1 .1156.4317zm-.1202 0c0-.1328-.0332-.256-.0996-.3698s-.1564-.2038-.2702-.2702a.7125.7125 0 0 0-.371-.1007.7204.7204 0 0 0-.3698.0996.7487.7487 0 0 0-.2713.2702.7181.7181 0 0 0-.0996.3709c0 .132.0332.2557.0996.371a.7355.7355 0 0 0 .2713.2713.7354.7354 0 0 0 .3698.0985.7205.7205 0 0 0 .3698-.0996.7423.7423 0 0 0 .2702-.2691.7186.7186 0 0 0 .1008-.3721zm-.577.0584.2724.4522h-.1922l-.237-.4052h-.1546v.4052h-.1695v-1.02h.2988c.1268 0 .2195.0247.2783.0744.0595.0496.0892.1252.0892.2267a.2785.2785 0 0 1-.0492.1625c-.032.0466-.0775.0813-.1362.1042zm-.0412-.1408a.1532.1532 0 0 0 .056-.1214c0-.0573-.0164-.0981-.0491-.1225-.0329-.0251-.0847-.0377-.1557-.0377h-.1214v.3285h.1237c.061 0 .1098-.0157.1465-.047z"/></svg></a>
+    <a aria-label="Email the shop" href="mailto:bennettsbarbershop2011@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.6-8-5.6ZM5.6 7 12 11.5 18.4 7H5.6Z"/></svg></a>
   </div>
+  <p class="nap">Bennett's Barbershop · 1530 Overland Park Ln, Ste 103, Charlotte, NC 28262 · <a href="tel:+17049101804">(704) 910-1804</a></p>
   <!-- LAUNCH: remove this line once the owner approves the site and the photos. -->
   <p>Design concept prepared for Bennett's Barbershop. Not yet the shop's official site. Photos from the shop's Facebook page, pending approval. Ratings as of November 30, 2026.</p>
 </div></footer>
 
 <nav class="bar dark" aria-label="Quick actions">
   <a href="tel:+17049101804">Call</a>
-  <a href="#visit">Visit</a>
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bennett%27s+Barbershop+1530+Overland+Park+Ln+Charlotte+NC+28262">Directions</a>
   <a href="#book">Book</a>
 </nav>
 
 <script>
-// Highlights today's row in the hours table, in Charlotte time.
+// Highlights today's row in the hours table and shows open/closed in the hero, in Charlotte time.
+// HOURS: [opens, closes] in 24h decimal, Sunday first. Keep in step with the table and openingHoursSpecification.
+const HOURS=[null,[9,17],[9,19],[9,19],[9,19],[9,19],[7.5,17]];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmt=h=>{const m=Math.round(h%1*60),hr=Math.floor(h)%12||12;return hr+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm')};
 function update(){
-  const today=new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long'});
-  document.querySelectorAll('#hours tr').forEach(r=>r.classList.toggle('today',r.cells[0].textContent===today));
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+  const d=now.getDay(), t=now.getHours()+now.getMinutes()/60;
+  document.querySelectorAll('#hours tr').forEach(r=>r.classList.toggle('today',r.cells[0].textContent===DAYS[d]));
+  const el=document.getElementById('open'), h=HOURS[d];
+  let text,open=false;
+  if(h&&t>=h[0]&&t<h[1]){open=true;text=`Open now until ${fmt(h[1])}`}
+  else if(h&&t<h[0]){text=`Closed now · opens today at ${fmt(h[0])}`}
+  else{let n=1;while(!HOURS[(d+n)%7])n++;const nd=(d+n)%7;text=`Closed now · opens ${n===1?'tomorrow':DAYS[nd]} at ${fmt(HOURS[nd][0])}`}
+  el.textContent=text;el.classList.toggle('shut',!open);el.hidden=false;
 }
 update();setInterval(update,60000);
+
+// Phone bar: show it only once the hero buttons have scrolled away.
+const bar=document.querySelector('.bar');
+new IntersectionObserver(([e])=>bar.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0))
+  .observe(document.querySelector('.hero .acts'));
 
 // Folds the barber list once it has more than 8 rows.
 const list=document.getElementById('chairs'), more=document.getElementById('more'), LIMIT=8;
